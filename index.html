@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visualizer — Interactive Algorithm & Data Structure Debugger</title>
+<meta name="description" content="An interactive, step-through visualizer for core data structures and algorithms — sorting, searching, stacks, queues, linked lists, trees, graphs and recursion. Built with vanilla JavaScript.">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-eyebrow"><span class="dot"></span>Interactive DSA Learning Tool</div>
+    <h1 class="welcome-title">Watch algorithms<br>run like a <span class="accent">debugger.</span></h1>
+    <p class="welcome-tagline">
+      DSA Visualizer steps through sorting, searching, data structures, trees, graphs, and recursion one move at a time —
+      with the exact pseudocode line highlighted as it executes, just like breakpoints in a real debugger. Built for
+      placement prep: every topic shows its time/space complexity up front.
+    </p>
+    <div class="welcome-grid">
+      <div class="welcome-feature"><div class="k">Sorting</div><div class="v">Bubble · Selection · Insertion · Merge · Quick · Heap</div></div>
+      <div class="welcome-feature"><div class="k">Searching</div><div class="v">Linear · Binary</div></div>
+      <div class="welcome-feature"><div class="k">Data Structures</div><div class="v">Array · Stack · Queue · Linked List</div></div>
+      <div class="welcome-feature"><div class="k">Trees</div><div class="v">Binary Search Tree + traversals</div></div>
+      <div class="welcome-feature"><div class="k">Graphs</div><div class="v">BFS · DFS with live frontier</div></div>
+      <div class="welcome-feature"><div class="k">Recursion</div><div class="v">Fibonacci call tree + call stack</div></div>
+    </div>
+    <div class="welcome-actions">
+      <button class="btn-hero" id="btnEnter">Enter Visualizer →</button>
+      <span class="welcome-meta">No frameworks · No build step · Just HTML/CSS/JS</span>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span>DSA<span class="dim">Visualizer</span></div>
+    <div class="breadcrumb"><span>src</span><span class="sep">/</span><span>algorithms</span><span class="sep">/</span><span class="file" id="breadcrumbFile">bubbleSort.js</span></div>
+    <div class="topbar-right">
+      <div class="complexity-pills" id="complexityPills"></div>
+      <button class="info-btn" id="btnInfo" title="About this project">i</button>
+    </div>
+  </header>
+
+  <nav class="sidebar" id="sidebar" aria-label="Topic list"></nav>
+
+  <main class="main">
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title" id="stageTitle">Bubble Sort</div>
+          <div class="stage-desc" id="stageDesc"></div>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap"></div>
+      <div class="stage-msg" id="stageMsg"></div>
+    </section>
+
+    <aside class="code-panel">
+      <div class="code-panel-head"><span id="codeFileLabel">bubbleSort.js</span><span id="progressLabel"></span></div>
+      <div class="code-lines" id="codeLines"></div>
+      <div class="stack-panel" id="stackPanel" style="display:none;">
+        <div class="stack-panel-title">Call stack</div>
+        <div id="stackPanelContent"></div>
+      </div>
+    </aside>
+
+    <div class="controls">
+      <div id="topicControls" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+      <div class="spacer"></div>
+      <div class="legend">
+        <span><i style="background:var(--accent-2)"></i>comparing</span>
+        <span><i style="background:var(--danger)"></i>swapping</span>
+        <span><i style="background:#B98CF2"></i>pivot</span>
+        <span><i style="background:var(--accent)"></i>active</span>
+        <span><i style="background:var(--success)"></i>done / sorted</span>
+        <span><i style="background:var(--muted-2)"></i>eliminated</span>
+      </div>
+      <button class="btn" id="btnStepBack" title="Step back">⏮</button>
+      <button class="btn primary" id="btnPlayPause" title="Play / Pause">▶ Play</button>
+      <button class="btn" id="btnStepFwd" title="Step forward">⏭</button>
+      <button class="btn" id="btnReset" title="Restart this run">↺ Reset</button>
+      <div class="speed-wrap">
+        speed
+        <input type="range" id="speedRange" min="1" max="100" value="55">
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="./js/script.js"></script>
+<script>
+  const overlay = document.getElementById('welcomeOverlay');
+  document.getElementById('btnEnter').addEventListener('click', ()=>{ overlay.style.display='none'; });
+  document.getElementById('btnInfo').addEventListener('click', ()=>{ overlay.style.display='flex'; });
+</script>
+</body>
+</html>

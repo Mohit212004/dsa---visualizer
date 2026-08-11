@@ -2,7 +2,7 @@
 
 An interactive, debugger-style visualizer for core data structures and algorithms — built with plain HTML, CSS, and JavaScript. No frameworks, no build step, no dependencies.
 
-**Live demo:** _add your GitHub Pages link here after deploying (see below)_
+**Live demo:** https://mohit212004.github.io/dsa---visualizer/
 
 ![DSA Visualizer](https://img.shields.io/badge/status-active-brightgreen) ![No frameworks](https://img.shields.io/badge/frameworks-none-blue) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -21,15 +21,15 @@ Most DSA visualizers are just an array of animated bars. This one is built like 
 
 ## Topics covered
 
-| Category | Topics |
-|---|---|
-| Sorting | Bubble, Selection, Insertion, Merge, Quick, Heap Sort |
-| Searching | Linear Search, Binary Search |
+| Category        | Topics                                                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Sorting         | Bubble, Selection, Insertion, Merge, Quick, Heap Sort                                                                                     |
+| Searching       | Linear Search, Binary Search                                                                                                              |
 | Data Structures | Array (access, update, insert/delete at index, search, traverse), Stack, Queue, Linked List (insert head/tail/at index, delete, traverse) |
-| Trees | Binary Search Tree (insert, search, inorder/preorder/postorder) |
-| Graphs | BFS and DFS on a sample graph, with live frontier/call-order display |
-| Recursion | Fibonacci recursion tree with a live call stack |
-| Reference | Auto-generated Big-O cheat-sheet for every topic above |
+| Trees           | Binary Search Tree (insert, search, inorder/preorder/postorder)                                                                           |
+| Graphs          | BFS and DFS on a sample graph, with live frontier/call-order display                                                                      |
+| Recursion       | Fibonacci recursion tree with a live call stack                                                                                           |
+| Reference       | Auto-generated Big-O cheat-sheet for every topic above                                                                                    |
 
 ## Tech stack
 
@@ -56,14 +56,14 @@ python3 -m http.server 8000
 # visit http://localhost:8000
 ```
 
-## Deploying to GitHub Pages
+## Deployment
 
 1. Push this project to a GitHub repository.
 2. Go to **Settings → Pages**.
 3. Set the source branch to `main` and the folder to `/ (root)`.
-4. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
+4. Your site will be live at `https://mohit212004.github.io/dsa---visualizer/.
 
-## How it's built (for interview talking points)
+## How it Works
 
 - **Step-array architecture** — instead of animating live, each algorithm run pre-computes an ordered list of "steps" (array state + which pseudocode line is active + a human-readable message). A single shared `Player` class then drives playback (play/pause/step/reset/speed) over that list, so every topic — sorting, a stack push, a graph traversal — reuses the exact same playback engine.
 - **Recursion visualized as a real call stack** — the Fibonacci visualizer builds an actual tree of call/return events by instrumenting the recursive function itself, then lays out node positions after the fact so the tree renders cleanly.
